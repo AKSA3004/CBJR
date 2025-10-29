@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<!-- Isso informa ao navegador que estamos usando a versão mais recente do HTML (HTML5) -->
+
+<html lang="pt-br">
+<!-- A tag <html> é a raiz de toda a página. 'lang="pt-br"' diz que o idioma principal é Português do Brasil -->
+
+<head>
+    <!-- A tag <head> (cabeça) guarda informações "meta" sobre o site, que não aparecem diretamente na página -->
+
+    <meta charset="UTF-8">
+    <!-- 'charset="UTF-8"' é super importante! Garante que o navegador mostre acentos e caracteres especiais (como 'ç') corretamente -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 'viewport' torna o site "responsivo", ou seja, ele se adapta bem a telas de celular e tablets -->
+
+    <title>Homenagem ao CBJR - por Ari</title>
+    <!-- <title> define o texto que aparece na aba do navegador -->
+
+    <!-- 
+      CSS (Cascading Style Sheets) - A SEÇÃO DE ESTILOS
+      Aqui dentro da tag <style> nós escrevemos o "CSS".
+      O CSS é o que dá cor, forma, tamanho e posição para os elementos do HTML.
+      É a "decoração" do site.
+    -->
+    <style>
+        /* O seletor '*' (asterisco) seleciona TODOS os elementos da página */
+        * {
+            /* 'box-sizing: border-box;' é uma regra moderna que facilita o cálculo de tamanhos e bordas */
+            box-sizing: border-box;
+            /* 'margin: 0;' remove as margens padrão do navegador */
+            margin: 0;
+            /* 'padding: 0;' remove os espaçamentos internos padrão */
+            padding: 0;
+        }
+
+        /* O seletor 'html' e 'body' define o estilo para o corpo principal da página */
+        html,
+        body {
+            /* 'width: 100%;' faz o corpo ocupar 100% da largura da tela */
+            width: 100%;
+            /* 'min-height: 100vh;' faz o corpo ter, no mínimo, 100% da altura da tela (vh = viewport height) */
+            min-height: 100vh;
+            /* 'font-family' define a "família da fonte" (o tipo da letra). Se o computador não tiver Arial, ele tenta Helvetica, e assim por diante. */
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        /* O seletor 'body' estiliza a tag <body> */
+        body {
+            /* Aqui está sua escolha de cor! 'background-color' define a cor do fundo. '#121212' é um preto quase puro, ótimo para "dark mode" */
+            background-color: #121212;
+
+            /* 'color' define a cor do TEXTO. '#f0f0f0' é um branco suave, mais confortável de ler que o branco puro */
+            color: #f0f0f0;
+
+            /* 'display: flex;' ativa o "Flexbox", um sistema moderno para alinhar elementos */
+            display: flex;
+            /* 'flex-direction: column;' diz ao Flexbox para empilhar os itens um em cima do outro (em coluna) */
+            flex-direction: column;
+            /* 'align-items: center;' centraliza os itens na horizontal */
+            align-items: center;
+            /* 'padding-top: 40px;' dá um espaçamento de 40 pixels no topo do corpo, para o conteúdo não grudar na borda */
+            padding-top: 40px;
+        }
+
+        /* O seletor 'header' estiliza a tag <header> */
+        header {
+            /* 'text-align: center;' centraliza o texto dentro do cabeçalho */
+            text-align: center;
+            /* 'margin-bottom: 30px;' cria um espaço de 30 pixels ABAIXO do cabeçalho */
+            margin-bottom: 30px;
+        }
+
+        /* 'h1' seleciona todos os títulos principais */
+        h1 {
+            /* 'font-size' muda o tamanho do texto. '2.5rem' é uma unidade relativa (cerca de 40px) */
+            font-size: 2.5rem;
+            /* E aqui está seu detalhe DOURADO! */
+            color: #FFD700;
+            /* 'text-shadow' cria uma sombra no texto, dando um efeito de brilho legal */
+            text-shadow: 0 0 5px #FFD700;
+        }
+
+        /* 'main' seleciona a tag <main> (nosso conteúdo principal) */
+        main {
+            /* 'width: 90%;' faz o conteúdo ocupar 90% da largura da tela (bom para celulares) */
+            width: 90%;
+            /* 'max-width: 800px;' define que, em telas grandes, o conteúdo não passará de 800 pixels de largura (melhora a leitura) */
+            max-width: 800px;
+        }
+
+        /* 'section' seleciona todas as tags <section> */
+        section {
+            /* 'background-color: #222;' dá um fundo cinza escuro para cada seção, destacando-a do fundo preto */
+            background-color: #222;
+            /* 'margin-bottom: 20px;' dá um espaço entre as seções */
+            margin-bottom: 20px;
+            /* 'padding: 25px;' cria um espaçamento DENTRO da caixa da seção */
+            padding: 25px;
+            /* 'border-radius: 8px;' arredonda as bordas da seção */
+            border-radius: 8px;
+            /* 'border-left' cria uma borda especial à esquerda, usando sua cor dourada! */
+            border-left: 5px solid #FFD700;
+        }
+
+        /* 'h2' seleciona todos os subtítulos */
+        h2 {
+            /* 'color' também usa o dourado para os subtítulos */
+            color: #FFD700;
+            /* 'margin-bottom: 15px;' dá um espaço abaixo do subtítulo, antes do parágrafo */
+            margin-bottom: 15px;
+        }
+
+        /* 'p' seleciona todos os parágrafos (<p>) */
+        p {
+            /* 'font-size: 1.1rem;' deixa o texto um pouco maior que o padrão (cerca de 17px) */
+            font-size: 1.1rem;
+            /* 'line-height: 1.6;' aumenta o espaçamento entre as linhas do texto, facilitando a leitura */
+            line-height: 1.6;
+            /* 'margin-bottom: 15px;' dá um espaço abaixo de cada parágrafo */
+            margin-bottom: 15px;
+        }
+
+        /* Seleciona o ÚLTIMO parágrafo ('last-of-type') dentro de qualquer 'section' */
+        section p:last-of-type {
+            /* Remove a margem de baixo, para não ter espaço extra no fim da caixa */
+            margin-bottom: 0;
+        }
+
+        /* Estiliza o botão que tem o ID 'rockButton' */
+        #rockButton {
+            /* 'display: block;' faz o botão ocupar a largura inteira (como um bloco) */
+            display: block;
+            /* 'width: 100%;' faz o botão ter 100% da largura da sua caixa (a <section>) */
+            width: 100%;
+            /* 'padding: 20px;' dá um espaçamento interno grande, tornando o botão fácil de clicar */
+            padding: 20px;
+            /* 'font-size: 1.2rem;' aumenta o texto do botão */
+            font-size: 1.2rem;
+            /* 'font-weight: bold;' deixa o texto em negrito */
+            font-weight: bold;
+
+            /* Aqui usamos o dourado para o FUNDO do botão */
+            background-color: #FFD700;
+            /* E o preto para o TEXTO do botão */
+            color: #121212;
+
+            /* 'border: none;' remove a borda padrão feia do navegador */
+            border: none;
+            /* 'border-radius: 8px;' arredonda as bordas do botão */
+            border-radius: 8px;
+            /* 'cursor: pointer;' mostra a "mãozinha" de link quando passamos o mouse por cima */
+            cursor: pointer;
+            /* 'text-transform: uppercase;' deixa o texto todo em MAIÚSCULAS */
+            text-transform: uppercase;
+            /* 'transition' cria uma animação suave quando mudamos o estilo (veja o ':hover' abaixo) */
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        /* ':hover' é um "pseudo-seletor" que aplica o estilo SOMENTE quando o mouse está EM CIMA do botão */
+        #rockButton:hover {
+            /* 'background-color: #e6c200;' escurece um pouco o dourado no hover */
+            background-color: #e6c200;
+            /* 'transform: scale(1.02);' aumenta levemente o tamanho do botão, dando um efeito "vivo" */
+            transform: scale(1.02);
+        }
+
+        /* 'footer' seleciona a tag <footer> (rodapé) */
+        footer {
+            /* 'text-align: center;' centraliza o texto do rodapé */
+            text-align: center;
+            /* 'margin-top: 30px;' dá um espaço acima do rodapé */
+            margin-top: 30px;
+            /* 'padding-bottom: 30px;' dá um espaço abaixo, para não grudar no fim da página */
+            padding-bottom: 30px;
+            /* 'color: #888;' deixa o texto do rodapé com um cinza mais claro, indicando ser uma informação secundária */
+            color: #888;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- A tag <body> (corpo) é onde todo o conteúdo VISÍVEL do site fica -->
+
+    <!-- <header> é uma tag semântica para o "cabeçalho" ou topo do site -->
+    <header>
+        <!-- <h1> é o Título Principal da página. É importante para o Google e para leitores de tela -->
+        <h1>Chorão Eterno 🤘</h1>
+    </header>
+
+    <!-- <main> é uma tag semântica para o "conteúdo principal" da página -->
+    <main>
+
+        <!-- <section> é usada para agrupar conteúdos relacionados. É como um "capítulo" da página -->
+        <section class="welcome-card">
+            <!-- <h2> é um Subtítulo (Título de Nível 2) -->
+            <h2>E aí, Ari!</h2>
+            <!-- <p> é uma tag de Parágrafo -->
+            <p>Você pediu um site sobre o Charlie Brown Jr. com as cores preto, branco e dourado. Aqui está!</p>
+            <p>Este é o seu primeiro site. Explore o código (especialmente os comentários em verde) para ver como ele funciona. Tente mudar os textos ou as cores!</p>
+        </section>
+
+        <section class="band-info">
+            <h2>Sobre o CBJR</h2>
+            <p>O Charlie Brown Jr. (ou CBJR) foi uma banda de rock brasileira de Santos, São Paulo. Eles misturaram rock, skate, reggae e rap, e as letras do vocalista Chorão marcaram uma geração inteira.</p>
+            <p>Algumas músicas famosas: "Proibida pra Mim", "Zóio de Lula", "Dias de Luta, Dias de Glória".</p>
+        </section>
+
+        <section class="interaction">
+            <h2>Interação de Rock 🎸</h2>
+            <p>Você pediu um botão que toca música! Como não podemos usar arquivos de áudio externos, nós vamos GERAR o som usando 100% JavaScript!</p>
+            <p>Clique no botão abaixo para ouvir um riff de rock clássico (as primeiras notas de "Smoke on the Water").</p>
+
+            <!-- <button> cria um botão clicável. Demos a ele um 'id' único para que o JavaScript possa encontrá-lo -->
+            <button id="rockButton">Tocar Riff!</button>
+        </section>
+
+    </main>
+
+    <!-- <footer> é uma tag semântica para o "rodapé" do site -->
+    <footer>
+        <p>Site criado por Ari com a ajuda da IA 🤖</p>
+    </footer>
+
+    <!-- 
+      JAVASCRIPT (JS) - A SEÇÃO DE INTERAÇÃO
+      Aqui dentro da tag <script> nós escrevemos o JavaScript.
+      O JS é o que dá "vida" ao site. Ele cuida das interações, cliques, animações e lógica.
+    -->
+    <script>
+        // O JavaScript começa a rodar assim que o navegador lê esta parte.
+
+        // "const" cria uma "constante", que é uma variável cujo valor não pode mudar.
+        // "document.getElementById('rockButton')" é um comando que "busca" no HTML o elemento que tem o ID 'rockButton'.
+        // Guardamos o botão que encontramos na variável 'botao'.
+        const botao = document.getElementById('rockButton');
+
+        // "botao.addEventListener('click', ...)" é o comando mais importante aqui.
+        // Ele diz ao navegador: "Fique 'escutando' o 'botao'. Quando alguém 'clicar' nele, execute a função a seguir".
+        botao.addEventListener('click', function() {
+            // O código dentro destas chaves {} só roda QUANDO o botão é clicado.
+
+            // A 'Web Audio API' é o "motor de som" do navegador.
+            // "new AudioContext()" cria um novo "contexto de áudio", como se fosse ligar um amplificador.
+            // (Usamos 'window.AudioContext || window.webkitAudioContext' para funcionar em navegadores mais antigos, como o Safari).
+            const audioContext = new(window.AudioContext || window.webkitAudioContext)();
+
+            // Vamos criar uma função para tocar uma nota. Isso evita repetir código.
+            // Ela recebe a 'frequencia' (a nota), 'startTime' (quando começar) e 'duration' (por quanto tempo tocar).
+            function playNote(frequency, startTime, duration) {
+                // "audioContext.createOscillator()" cria um "oscilador".
+                // Pense nisso como uma corda de guitarra virtual, pronta para vibrar.
+                const oscillator = audioContext.createOscillator();
+
+                // "audioContext.createGain()" cria um controle de "ganho" (volume).
+                const gainNode = audioContext.createGain();
+
+                // "oscillator.type = 'sawtooth';"
+                // Define o TIPO da onda de som. 'sawtooth' (dente de serra) é uma onda "buzzy", que soa mais como rock/guitarra do que 'sine' (onda pura).
+                oscillator.type = 'sawtooth';
+
+                // "oscillator.frequency.setValueAtTime(frequency, ...)"
+                // Define a frequência (a nota) que o oscilador vai vibrar.
+                oscillator.frequency.setValueAtTime(frequency, audioContext.currentTime + startTime);
+
+                // Define o volume. 0.3 = 30% do volume (para não estourar o som).
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime + startTime);
+                // "exponentialRampToValueAtTime" cria um "fade out" suave no final da nota, para não dar "clique".
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + startTime + duration);
+
+                // Agora, conectamos as partes, como cabos de guitarra:
+                oscillator.connect(gainNode); // Oscilador -> (cabo) -> Controle de Volume
+                gainNode.connect(audioContext.destination); // Volume -> (cabo) -> "Saída de Som" (alto-falantes)
+
+                // "oscillator.start(...)" diz ao oscilador para COMEÇAR a tocar no tempo agendado.
+                oscillator.start(audioContext.currentTime + startTime);
+                // "oscillator.stop(...)" diz para PARAR no tempo agendado.
+                oscillator.stop(audioContext.currentTime + startTime + duration);
+            }
+
+            // "audioContext.currentTime" pega o "tempo atual" do motor de áudio.
+            const now = audioContext.currentTime;
+
+            // Agenda as notas do riff! (G3, A#3, C4)
+            // Toca a nota G (196 Hz), começando "agora" (now), por 0.2 segundos
+            playNote(196, now, 0.2);
+            // Toca a nota A# (233 Hz), começando daqui a 0.3 segundos, por 0.2 segundos
+            playNote(233, now + 0.3, 0.2);
+            // Toca a nota C (261 Hz), começando daqui a 0.6 segundos, por 0.4 segundos (mais longa)
+            playNote(261, now + 0.6, 0.4);
+        });
+    </script>
+
+</body>
+
+</html>
